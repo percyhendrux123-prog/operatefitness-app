@@ -1,0 +1,7 @@
+{
+  "_README": "PRICES: the ONE place offer prices live. Edit a number here and the build (scripts/render-prices.mjs) writes it into every card, #start button, hero line, stat, FAQ, meta/OG/Twitter text and JSON-LD in dist/index.html. Rerun scripts/generate-og.py to refresh the share image. Whole US dollars. combo is PENDING Percy (AXIOM recommendation, 2026-12-11).",
+  "combo": 400,
+  "agent": 250,
+  "coaching": 250,
+  "system": 47
+}

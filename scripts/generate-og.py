@@ -1,8 +1,10 @@
+import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
 OUT = Path(__file__).resolve().parents[1] / "assets" / "og-pkfit.png"
+PRICES = json.loads((Path(__file__).resolve().parents[1] / "prices.json").read_text())  # single price constant
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 bg = (8, 8, 8)
@@ -38,15 +40,21 @@ draw.text((92, 82), "PKFIT", font=font_wordmark, fill=ink)
 draw.text((92, 130), "TRAINING STRUCTURE", font=font_kicker, fill=gold)
 
 draw.text((88, 196), "THE STANDARD", font=font_head, fill=ink)
-draw.text((88, 280), "HAS FOUR LANES.", font=font_head, fill=muted)
+draw.text((88, 280), "HAS FIVE LANES.", font=font_head, fill=muted)
 
 # offer rail
 rail_y = 440
 draw.line((92, rail_y - 24, W - 92, rail_y - 24), fill=line, width=2)
-draw.text((92, rail_y), "LITE", font=font_offer, fill=ink)
-draw.text((178, rail_y + 3), "FREE · SELF-GUIDED", font=font_small, fill=muted)
-draw.text((650, rail_y), "COACHING", font=font_offer, fill=ink)
-draw.text((830, rail_y + 3), "FROM $80/MO", font=font_small, fill=muted)
+lanes = [
+    ("LITE", "FREE"),
+    ("SYSTEM", f"${PRICES['system']} ONCE"),
+    ("COACHING", f"${PRICES['coaching']}/MO"),
+    ("AGENTIC ATHLETICS", f"${PRICES['combo']}/MO"),
+]
+xs = [92, 300, 540, 800]
+for (name, price), x in zip(lanes, xs):
+    draw.text((x, rail_y), name, font=font_small, fill=muted)
+    draw.text((x, rail_y + 28), price, font=font_offer, fill=ink)
 
 draw.text((92, 533), "OPERATEFITNESS.APP", font=font_kicker, fill=gold)
 draw.text((W - 420, 533), "STRUCTURE OUTLIVES MOTIVATION.", font=font_small, fill=muted)
