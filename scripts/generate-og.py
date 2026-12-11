@@ -38,15 +38,15 @@ draw.text((92, 82), "PKFIT", font=font_wordmark, fill=ink)
 draw.text((92, 130), "TRAINING STRUCTURE", font=font_kicker, fill=gold)
 
 draw.text((88, 196), "THE STANDARD", font=font_head, fill=ink)
-draw.text((88, 280), "HAS TWO LANES.", font=font_head, fill=muted)
+draw.text((88, 280), "HAS FOUR LANES.", font=font_head, fill=muted)
 
 # offer rail
 rail_y = 440
 draw.line((92, rail_y - 24, W - 92, rail_y - 24), fill=line, width=2)
 draw.text((92, rail_y), "LITE", font=font_offer, fill=ink)
-draw.text((178, rail_y + 3), "$20 ONCE · SELF-GUIDED", font=font_small, fill=muted)
-draw.text((650, rail_y), "STANDARD", font=font_offer, fill=ink)
-draw.text((830, rail_y + 3), "$250/MO · COACHING", font=font_small, fill=muted)
+draw.text((178, rail_y + 3), "FREE · SELF-GUIDED", font=font_small, fill=muted)
+draw.text((650, rail_y), "COACHING", font=font_offer, fill=ink)
+draw.text((830, rail_y + 3), "FROM $80/MO", font=font_small, fill=muted)
 
 draw.text((92, 533), "OPERATEFITNESS.APP", font=font_kicker, fill=gold)
 draw.text((W - 420, 533), "STRUCTURE OUTLIVES MOTIVATION.", font=font_small, fill=muted)
