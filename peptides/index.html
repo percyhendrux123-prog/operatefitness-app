@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v=p78" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/anton-v27-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bebas-neue-v16-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-mono-v16-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,14 +16,14 @@
 <meta property="og:title" content="Peptide Reconstitution Calculator">
 <meta property="og:description" content="Calculate research peptide concentration, draw volume, and syringe units from user-entered vial, water, and dose values.">
 <meta property="og:url" content="https://operatefitness.app/peptides/">
-<meta property="og:image" content="https://operatefitness.app/assets/og-pkfit.png">
+<meta property="og:image" content="https://operatefitness.app/assets/og-pkfit-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PKFIT research peptide reconstitution calculator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Peptide Reconstitution Calculator">
 <meta name="twitter:description" content="Free research calculator for concentration, draw volume, and syringe units.">
-<meta name="twitter:image" content="https://operatefitness.app/assets/og-pkfit.png">
+<meta name="twitter:image" content="https://operatefitness.app/assets/og-pkfit-v2.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,9 +59,9 @@
   --ink:#F5F5F5;
   --muted:#888;
   --faint:#555;
-  --gold:#C9A84C;
-  --gold-tile:#1a1610;
-  --gold-line:rgba(201,168,76,0.32);
+  --accent:#C3C8CE;--chrome:linear-gradient(105deg,#f6f7f8 0%,#c3c8ce 18%,#ffffff 34%,#a9b0b8 50%,#e4e7ea 64%,#b7bdc4 82%,#f6f7f8 100%);
+  --accent-tile:#17181B;
+  --accent-line:rgba(227,230,234,0.32);
   --steel:#8A94A6;
   --maxw:760px;
   --radius:14px;
@@ -71,8 +71,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--base);padding:10px 14px;border-radius:8px;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--chrome);color:var(--base);padding:10px 14px;border-radius:8px;text-decoration:none}
 .skip-link:focus{top:12px}
 body{
   background:var(--body);
@@ -87,7 +87,7 @@ body{
 
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 .kicker{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-.kicker.gold{color:var(--gold)}
+.kicker.accent{color:var(--accent)}
 .anton{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:0.95;letter-spacing:0.5px}
 .bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;line-height:1}
 
@@ -95,12 +95,13 @@ body{
 .nav{position:sticky;top:0;z-index:60;background:rgba(8,8,8,0.86);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--line)}
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
 .wordmark{font-family:'DM Mono',monospace;font-weight:500;letter-spacing:4px;font-size:16px;color:var(--ink);text-decoration:none}
-.nav-cta{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;background:var(--gold);color:var(--base);padding:9px 16px;border-radius:8px;text-decoration:none}
+.wordmark .mark{width:30px;height:30px;margin-right:12px;vertical-align:middle}
+.nav-cta{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;background:var(--chrome);color:var(--base);padding:9px 16px;border-radius:8px;text-decoration:none}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Bebas Neue',sans-serif;letter-spacing:3px;text-decoration:none;border-radius:var(--radius-btn);cursor:pointer;border:none;width:100%}
-.btn-gold{background:var(--gold);color:var(--base);font-size:20px;padding:16px 26px;box-shadow:0 6px 18px rgba(201,168,76,0.22)}
-.btn-gold:hover{filter:brightness(1.05)}
+.btn-chrome{background:var(--chrome);color:var(--base);font-size:20px;padding:16px 26px;box-shadow:0 6px 18px rgba(227,230,234,0.22)}
+.btn-chrome:hover{filter:brightness(1.05)}
 .btn-ghost{background:transparent;color:var(--ink);border:0.5px solid var(--line);font-size:18px;padding:15px 24px}
 .btn:disabled{cursor:not-allowed;opacity:0.72}
 
@@ -121,7 +122,7 @@ input,select{
   padding:14px 16px;
   outline:none;
 }
-input:focus,select:focus{border-color:var(--gold)}
+input:focus,select:focus{border-color:var(--accent)}
 .field{margin-bottom:16px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.grid-2{grid-template-columns:1fr}}
@@ -132,13 +133,13 @@ input:focus,select:focus{border-color:var(--gold)}
 .result-row:last-child{border-bottom:none}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:1px}
 .result-value{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--ink)}
-.result-value.gold{color:var(--gold)}
+.result-value.accent{color:var(--accent)}
 
 /* Gate */
 .gate{
-  border:0.5px solid var(--gold-line);
+  border:0.5px solid var(--accent-line);
   border-radius:var(--radius);
-  background:linear-gradient(145deg,rgba(26,22,16,0.92),rgba(14,14,14,0.88));
+  background:linear-gradient(145deg,rgba(23,24,27,0.92),rgba(14,14,14,0.88));
   padding:28px 22px;
   margin-top:28px;
 }
@@ -154,23 +155,23 @@ input:focus,select:focus{border-color:var(--gold)}
   border-radius:var(--radius);
 }
 .promo-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
-.promo a{color:var(--gold);text-decoration:none;border-bottom:0.5px solid var(--gold-line)}
-.promo a:hover{border-color:var(--gold)}
-.code{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--gold);font-size:22px}
+.promo a{color:var(--accent);text-decoration:none;border-bottom:0.5px solid var(--accent-line)}
+.promo a:hover{border-color:var(--accent)}
+.code{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--accent);font-size:22px}
 
 /* Disclaimer */
 .disclaimer{margin-top:32px;padding-top:20px;border-top:0.5px solid var(--line);font-size:11px;color:#8a8a8a;line-height:1.6;max-width:54ch}
-.disclaimer a{color:var(--gold)}
-.research-notice{margin-top:24px;padding:14px 16px;border-left:2px solid var(--gold);background:var(--gold-tile);color:#cfcfcf;font-size:12px;line-height:1.6}
+.disclaimer a{color:var(--accent)}
+.research-notice{margin-top:24px;padding:14px 16px;border-left:2px solid var(--accent);background:var(--accent-tile);color:#cfcfcf;font-size:12px;line-height:1.6}
 .explainer-link{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;padding:14px 16px;background:var(--card);border:0.5px solid var(--line);border-radius:var(--radius-btn);color:var(--ink);text-decoration:none}
-.explainer-link:hover{border-color:var(--gold-line);background:#191919}
+.explainer-link:hover{border-color:var(--accent-line);background:#191919}
 .explainer-link:active{transform:translateY(1px)}
 .explainer-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
 .explainer-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:var(--ink)}
 .explainer-detail{font-size:11px;line-height:1.45;color:#a5a5a5}
-.explainer-action{flex:0 0 auto;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.5px;color:var(--gold)}
+.explainer-action{flex:0 0 auto;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.5px;color:var(--accent)}
 @media(max-width:520px){.explainer-link{align-items:flex-start;flex-direction:column;gap:10px;padding:15px 16px}.explainer-action{font-size:16px}}
-.capacity-warning{margin-top:12px;color:var(--gold);font-size:12px;letter-spacing:.5px}
+.capacity-warning{margin-top:12px;color:var(--accent);font-size:12px;letter-spacing:.5px}
 .formula{margin-top:28px}.formula h2{font-size:24px}.formula ol{margin:16px 0 0 20px;color:#b8b8b8;font-size:12px;line-height:1.8}.formula code{color:var(--ink);font-family:'DM Mono',monospace}.formula-meta{margin-top:14px;color:#8a8a8a;font-size:11px;line-height:1.6}
 
 #calculator{display:block}
@@ -182,11 +183,11 @@ input:focus,select:focus{border-color:var(--gold)}
 <body>
 <a class="skip-link" href="#main">Skip to calculator</a>
 
-<nav class="nav"><div class="nav-in"><a href="/" class="wordmark">PKFIT</a><div style="display:flex;align-items:center;gap:12px"><a href="/coachapp/" class="nav-cta">COACHAPP</a><a href="/" class="nav-cta">BACK</a></div></div></nav>
+<nav class="nav"><div class="nav-in"><a href="/" class="wordmark"><img class="mark" src="/assets/favicon.svg?v=p78" alt="" width="30" height="30">PKFIT</a><div style="display:flex;align-items:center;gap:12px"><a href="/coachapp/" class="nav-cta">COACHAPP</a><a href="/" class="nav-cta">BACK</a></div></div></nav>
 
 <main id="main" class="wrap main-wrap">
 
-  <div class="kicker gold">RESEARCH TOOL</div>
+  <div class="kicker accent">RESEARCH TOOL</div>
   <h1 class="anton calculator-title">PEPTIDE CALCULATOR</h1>
   <p class="calculator-intro">
     Reconstitution and dose math. Transparent formulas. No guesswork.
@@ -238,7 +239,7 @@ input:focus,select:focus{border-color:var(--gold)}
           </div>
           <div class="result-row">
             <span class="result-label">DRAW (U-100 UNITS)</span>
-            <span class="result-value gold" id="out-units">&mdash;</span>
+            <span class="result-value accent" id="out-units">&mdash;</span>
           </div>
           <div class="result-row">
             <span class="result-label">DRAW (mL)</span>
