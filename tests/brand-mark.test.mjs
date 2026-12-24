@@ -58,6 +58,12 @@ test('every page uses the canon type and carries no retired font, price or pay l
   }
 });
 
+test('the closed Two Seats pages never read as an open intake', () => {
+  for (const p of ['two-seats/terms.html', 'two-seats/privacy.html']) assert.match(read(p), /They closed September 14, 2026, and the form is gone\./, p);
+  assert.doesNotMatch(read('two-seats/privacy.html'), /The form collects|Do not submit|through this public form/);
+  assert.match(read('two-seats/privacy.html'), /within 30 days after the final selection decision or campaign close/);
+});
+
 test('coaching and agent lanes go to the fit call', () => {
   const html = read('index.html');
   for (const id of ['agentic-athletics', 'axiom-agent', 'pkfit-coaching']) {
