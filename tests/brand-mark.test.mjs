@@ -56,3 +56,10 @@ test('coaching and agent lanes go to the fit call', () => {
     assert.match(card, /href="https:\/\/calendar\.app\.google\//, id);
   }
 });
+
+test('every in-page link has a target', () => {
+  for (const p of pages) {
+    const html = read(p);
+    for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${m[1]}"`), `${p} #${m[1]}`);
+  }
+});

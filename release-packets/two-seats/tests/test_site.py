@@ -36,10 +36,10 @@ class TwoSeatsSiteContract(unittest.TestCase):
         self.assertIn('href="terms.html"', self.index)
         self.assertIn('href="privacy.html"', self.index)
 
-    def test_success_page_does_not_promise_selection_or_message(self):
-        self.assertIn("does not guarantee selection", self.success)
-        self.assertIn("contacted privately", self.success)
-        self.assertNotIn("check your inbox", self.success.lower())
+    def test_every_campaign_page_says_closed(self):
+        for page in (self.index, self.terms, self.privacy, self.success):
+            self.assertIn("Applications are closed.", page)
+        self.assertNotIn("Your application is in", self.success)
 
     def test_no_obsolete_dates_or_placeholders(self):
         combined = "\n".join((self.index, self.terms, self.privacy, self.success))
