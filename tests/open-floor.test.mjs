@@ -16,7 +16,7 @@ test('SYSTEM lists Open Floor once, in what is in it', () => {
 });
 
 test('Open Floor line asks for a spot, gives the size, and says where', () => {
-  assert.match(item[1], /ask for a spot/);
+  assert.match(item[1], /ask for a spot: send the word FLOOR to @officialpercyk\./);
   assert.match(item[1], /25 people, then there's a waitlist/);
   assert.match(item[1], /on Instagram/);
   assert.match(item[1], /not coaching/);
