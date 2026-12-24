@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const pages = ['index.html', 'system/index.html', 'coachapp/index.html', 'policies/index.html', 'peptides/index.html',
@@ -18,10 +19,18 @@ test('the mark is the unseen triangle, unaltered', () => {
   assert.match(svg, /<polygon points="500,285 720\.8,667\.5 279\.2,667\.5" fill="#121316"\/>/);
 });
 
+test('the PKFIT name beside the triangle is the locked lettering, unaltered', () => {
+  const svg = read('assets/pkfit-lockup.svg');
+  const [mark, word] = [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(createHash('sha256').update(`${mark}|${word}`).digest('hex'), '351c205cf18cd85efefb9fab2835c5a7adb95a4f74d55ad53deebca708a075fc');
+  assert.match(svg, /stroke-width="2\.6"/);
+  for (const p of pages) assert.doesNotMatch(read(p), /<img[^>]*favicon\.svg[^>]*>\s*PKFIT/, p);
+});
+
 test('/assets is cached for a year, so changed files are referenced by a new address', () => {
   for (const p of pages.slice(0, 5)) {
     const html = read(p);
-    assert.doesNotMatch(html, /\/assets\/(brand\.css|favicon\.svg)"/, p);
+    assert.doesNotMatch(html, /\/assets\/(brand\.css|favicon\.svg|pkfit-lockup\.svg)"/, p);
     assert.match(html, /assets\/og-pkfit-v2\.png/, p);
   }
   assert.ok(existsSync(new URL('../assets/og-pkfit-v2.png', import.meta.url)));
@@ -40,10 +49,10 @@ test('dark text on every chrome stop is at least 4.5:1', () => {
 test('every page uses the canon type and carries no retired font, price or pay link', () => {
   const css = read('assets/brand.css');
   assert.match(css, /--display:'Geist Variable'/);
-  assert.match(css, /--mono:'IBM Plex Mono'/);
+  assert.match(css, /--mono:'Geist Mono'/);
   for (const p of [...pages, 'assets/brand.css']) {
     const s = read(p);
-    assert.doesNotMatch(s, /bebas|anton|dm[ -]mono|archivo|fonts\.googleapis/i, p);
+    assert.doesNotMatch(s, /bebas|anton|dm[ -]mono|plex|archivo|fonts\.googleapis/i, p);
     assert.doesNotMatch(s, /\$20\b|buy\.stripe\.com|undefined/, p);
     for (const m of s.matchAll(/["'(](\/assets\/[^"'()?]+)/g)) assert.ok(existsSync(new URL(`..${m[1]}`, import.meta.url)), `${p}: ${m[1]}`);
   }

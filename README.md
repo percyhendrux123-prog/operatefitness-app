@@ -7,7 +7,7 @@ PKFIT production site for **operatefitness.app**
 - `coachapp/index.html` - Operate Fitness white-label Coachapp offer page
 - `peptides/index.html` - immediately available research-math calculator
 - `policies/index.html` - purchase, fulfillment, refund, cancellation, privacy, support, and Coachapp terms
-- `assets/brand.css` - deployaxiom.com look: tokens + type (Geist, IBM Plex Mono)
+- `assets/brand.css` - deployaxiom.com look: tokens + type (Geist, Geist Mono)
 - `robots.txt` / `sitemap.xml` - crawl controls for the static routes
 
 The public site is intentionally static. Netlify owns hosting and deployment for this repo. Supabase, Resend, and the separate Coachapp runtime are not dependencies of `operatefitness.app`. Vercel is not referenced by the committed site source.
