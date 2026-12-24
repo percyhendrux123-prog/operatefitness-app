@@ -101,6 +101,8 @@ section:not(.hero){padding-block:clamp(56px,8vw,104px);border-top:1px solid var(
 .offer li,.price li{padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
 .offer .btn{margin-top:auto;width:100%}
 .lane .btn{margin-top:20px}
+.lane .hero-cta{margin-top:20px}
+.lane .hero-cta .btn{margin-top:0}
 .price .btn{width:100%}
 .feature h3,.price h3{margin-top:12px}
 .purchase-note,.note,.talk-note{margin-top:20px;max-width:76ch;font-size:14px;color:var(--dim)}
