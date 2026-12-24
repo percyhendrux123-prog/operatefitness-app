@@ -34,5 +34,25 @@ test('dark text on every chrome stop is at least 4.5:1', () => {
     .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
   const stops = css.match(/--chrome:linear-gradient\(([^;]+)\);/)[1].match(/#[0-9a-f]{6}/gi);
   assert.equal(stops.length, 7);
-  for (const s of stops) assert.ok((lum(s) + 0.05) / (lum('#080808') + 0.05) >= 4.5, s);
+  for (const s of stops) assert.ok((lum(s) + 0.05) / (lum('#121316') + 0.05) >= 4.5, s);
+});
+
+test('every page uses the canon type and carries no retired font, price or pay link', () => {
+  const css = read('assets/brand.css');
+  assert.match(css, /--display:'Geist Variable'/);
+  assert.match(css, /--mono:'IBM Plex Mono'/);
+  for (const p of [...pages, 'assets/brand.css']) {
+    const s = read(p);
+    assert.doesNotMatch(s, /bebas|anton|dm[ -]mono|archivo|fonts\.googleapis/i, p);
+    assert.doesNotMatch(s, /\$20\b|buy\.stripe\.com|undefined/, p);
+    for (const m of s.matchAll(/["'(](\/assets\/[^"'()?]+)/g)) assert.ok(existsSync(new URL(`..${m[1]}`, import.meta.url)), `${p}: ${m[1]}`);
+  }
+});
+
+test('coaching and agent lanes go to the fit call', () => {
+  const html = read('index.html');
+  for (const id of ['agentic-athletics', 'axiom-agent', 'pkfit-coaching']) {
+    const card = html.split(`id="${id}"`)[1].split('</article>')[0];
+    assert.match(card, /href="https:\/\/calendar\.app\.google\//, id);
+  }
 });

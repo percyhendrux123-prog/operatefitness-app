@@ -7,13 +7,13 @@ PKFIT production site for **operatefitness.app**
 - `coachapp/index.html` - Operate Fitness white-label Coachapp offer page
 - `peptides/index.html` - immediately available research-math calculator
 - `policies/index.html` - purchase, fulfillment, refund, cancellation, privacy, support, and Coachapp terms
-- `assets/brand.css` - brand system tokens + type
+- `assets/brand.css` - deployaxiom.com look: tokens + type (Geist, IBM Plex Mono)
 - `robots.txt` / `sitemap.xml` - crawl controls for the static routes
 
 The public site is intentionally static. Netlify owns hosting and deployment for this repo. Supabase, Resend, and the separate Coachapp runtime are not dependencies of `operatefitness.app`. Vercel is not referenced by the committed site source.
 
 ## Preview changes in this branch
-- Homepage clearly separates PKFIT LITE ($20 one time) from PKFIT Standard ($250/month)
+- Homepage clearly separates PKFIT LITE (free) from PKFIT Coaching ($250/month)
 - Real LITE, Standard, Axiom, and calculator destinations replace broken routes
 - Technical SEO metadata, canonical URLs, offer/FAQ structured data, robots, and sitemap are included
 - Fix the calculator explainer CTA: it now jumps to the maintained in-page formula section instead of a dead external URL.

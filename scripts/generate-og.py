@@ -8,34 +8,38 @@ PRICES = json.loads((Path(__file__).resolve().parents[1] / "prices.json").read_t
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 bg = (18, 19, 22)  # ink: the mark needs its own ground
-ink = (245, 245, 245)
-muted = (145, 145, 145)
-accent = (195, 200, 206)
-line = (52, 53, 58)
+ink = (241, 237, 228)
+muted = (150, 146, 138)
+line = (44, 45, 49)
 stone = (241, 237, 228)
 
 image = Image.new("RGB", (W, H), bg)
 draw = ImageDraw.Draw(image)
-regular = "/System/Library/Fonts/Supplemental/Arial.ttf"
-bold = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-black = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
+# The site ships woff2; PIL needs TTF, so unpack the same files at the weights used.
+# Run: uv run --with pillow --with fonttools --with brotli scripts/generate-og.py
+import io
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+FONTS = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 
-font_wordmark = ImageFont.truetype(bold, 27)
-font_kicker = ImageFont.truetype(bold, 19)
-font_head = ImageFont.truetype(black, 76)
-font_offer = ImageFont.truetype(bold, 28)
-font_small = ImageFont.truetype(regular, 20)
 
-# restrained grid
-a = 0
-for x in range(0, W, 40):
-    draw.line((x, 0, x, H), fill=(23, 24, 27), width=1)
-for y in range(0, H, 40):
-    draw.line((0, y, W, y), fill=(23, 24, 27), width=1)
+def face(name, size, weight=None):
+    font = TTFont(FONTS / name)
+    if weight:
+        font = instancer.instantiateVariableFont(font, {"wght": weight})
+    font.flavor = None
+    buf = io.BytesIO()
+    font.save(buf)
+    buf.seek(0)
+    return ImageFont.truetype(buf, size)
 
-# frame and signal line
-draw.rounded_rectangle((50, 46, W - 50, H - 46), radius=18, outline=line, width=2)
-draw.rectangle((50, 46, 58, H - 46), fill=accent)
+
+GEIST, PLEX = "geist-latin-wght-normal.woff2", "ibm-plex-mono-latin-500-normal.woff2"
+font_wordmark = face(GEIST, 30, 600)
+font_kicker = face(PLEX, 18)
+font_head = face(GEIST, 74, 640)
+font_offer = face(GEIST, 27, 600)
+font_small = face(GEIST, 20, 400)
 
 # the unseen triangle, geometry from assets/favicon.svg (1000 units), drawn at 4x and reduced
 S = 260
@@ -46,30 +50,29 @@ pts = [(500, 285), (720.8, 667.5), (279.2, 667.5)]
 for x, y in pts:
     md.ellipse([(x - 145) * k, (y - 145) * k, (x + 145) * k, (y + 145) * k], fill=stone)
 md.polygon([(x * k, y * k) for x, y in pts], fill=bg)
-image.paste(m.resize((S, S), Image.LANCZOS), (858, 112))
+image.paste(m.resize((S, S), Image.LANCZOS), (858, 96))
 
-draw.text((92, 82), "PKFIT", font=font_wordmark, fill=ink)
-draw.text((92, 130), "TRAINING STRUCTURE", font=font_kicker, fill=accent)
-
-draw.text((88, 196), "THE STANDARD", font=font_head, fill=ink)
-draw.text((88, 280), "HAS FIVE LANES.", font=font_head, fill=muted)
+draw.text((80, 70), "PKFIT", font=font_wordmark, fill=ink)
+draw.text((80, 122), "TRAINING STRUCTURE", font=font_kicker, fill=muted)
+draw.text((76, 186), "The standard", font=font_head, fill=ink)
+draw.text((76, 266), "has five lanes.", font=font_head, fill=muted)
 
 # offer rail
 rail_y = 440
-draw.line((92, rail_y - 24, W - 92, rail_y - 24), fill=line, width=2)
+draw.line((80, rail_y - 26, W - 80, rail_y - 26), fill=line, width=2)
 lanes = [
-    ("LITE", "FREE"),
-    ("SYSTEM", f"${PRICES['system']} ONCE"),
-    ("COACHING", f"${PRICES['coaching']}/MO"),
-    ("AGENTIC ATHLETICS", f"${PRICES['combo']}/MO"),
+    ("LITE", "Free"),
+    ("SYSTEM", f"${PRICES['system']} once"),
+    ("Coaching", f"${PRICES['coaching']}/mo"),
+    ("Axiom Agent", f"${PRICES['agent']}/mo"),
+    ("Agentic Athletics", f"${PRICES['combo']}/mo"),
 ]
-xs = [92, 300, 540, 800]
-for (name, price), x in zip(lanes, xs):
+for (name, price), x in zip(lanes, [80, 250, 470, 690, 930]):
     draw.text((x, rail_y), name, font=font_small, fill=muted)
     draw.text((x, rail_y + 28), price, font=font_offer, fill=ink)
 
-draw.text((92, 533), "OPERATEFITNESS.APP", font=font_kicker, fill=accent)
-draw.text((W - 92, 533), "STRUCTURE OUTLIVES MOTIVATION.", font=font_small, fill=muted, anchor="ra")
+draw.text((80, 548), "operatefitness.app", font=font_kicker, fill=ink)
+draw.text((W - 80, 548), "Structure outlives motivation.", font=font_small, fill=muted, anchor="ra")
 
 image.save(OUT, "PNG", optimize=True)
 print(f"generated={OUT} size={image.size[0]}x{image.size[1]}")
