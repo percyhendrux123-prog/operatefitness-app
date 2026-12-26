@@ -1,0 +1,5 @@
+# Muscle map: file names or the numbered data folder change when the content does, so browsers may keep them.
+/muscles/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/muscles/v1/*
+  Cache-Control: public, max-age=31536000, immutable
