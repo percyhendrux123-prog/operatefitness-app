@@ -3,3 +3,6 @@
 /system/welcome  https://console.operatefitness.app/system/welcome  301!
 # Old gold share image; keep the address alive for links already shared.
 /assets/og-pkfit.png  /assets/og-pkfit-v2.png  302
+# The muscle map under the names people type.
+/musclemap   /muscles/  301
+/muscle-map  /muscles/  301
