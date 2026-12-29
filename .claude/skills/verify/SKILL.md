@@ -18,15 +18,15 @@ It runs the build command from `netlify.toml`, prints one line per check and exi
 
 ## 2. What it covers
 
-- **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, 44 px taps, fonts and pictures load, no old gold, no page errors, no leftover price token.
-- **Links inside the site**, including `#sections` and `_redirects`.
-- **Prices** on the four paid lanes of the home page match `prices.json`. Other pages type theirs in: read those yourself.
+- **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, buttons and fields at least 44 px tall, our own fonts and all pictures load, no old gold, no page errors, no leftover price token. Every page in the repo is in the build.
+- **Links inside the site**, including `#sections`, and where `_redirects` sends people.
+- **Prices** on the four paid lanes of the home page match `prices.json`, and SYSTEM's price on `/system/` and `/policies/`.
 - **The peptide calculator** gives the right numbers, and none when there is no water. **Questions** open.
 
 ## 3. Then try to break what you changed
 
-- a new page: is it in the `netlify.toml` build command and in `sitemap.xml`? If the build doesn't copy it, it doesn't exist
-- a price: change `prices.json` only, never the page
+- a new page: is it in `sitemap.xml` as well as the `netlify.toml` build command?
+- a price: change `prices.json` for the home page, then the ones typed into `/system/`, `/policies/` and `/coachapp/`. Only SYSTEM's is checked there; read the rest yourself
 - the calculator: empty, zero, negative and huge numbers
 - the page with pictures blocked, and by keyboard only
 - `/muscles/` is built elsewhere (see `README.md`); play a lift and turn the body by hand

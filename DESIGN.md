@@ -18,13 +18,13 @@ The look is the deployaxiom.com one: dark, quiet, exact. Values live in `assets/
 
 ## Shapes
 
-- Square corners, thin rules, no shadows.
+- Square corners, thin rules, no drop shadows.
 - The mark is the three-circle triangle with the PKFIT lettering, from `assets/pkfit-lockup.svg`. Don't redraw it; a test checks it.
 
 ## Behavior
 
 - Phone first: whole at 360 px, no sideways scroll. The top links hide below 860 px, so nothing important may live only there.
-- Everything you tap is at least 44 px. Text contrast is at least 4.5 to 1.
-- Focus is visible, there is a skip link, and with reduced motion on nothing moves.
+- Every button and field is at least 44 px tall. Text contrast is at least 4.5 to 1.
+- Focus is visible, main pages have a skip link, and with reduced motion on nothing moves.
 - One idea per section. Labels are short; the sentence under them does the explaining.
 - A new page reuses `brand.css` and gets a title, a description, a share image and a line in `sitemap.xml`.
