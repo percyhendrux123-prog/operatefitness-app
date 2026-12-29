@@ -7,7 +7,7 @@ export const measure = () => {
   for (const e of document.querySelectorAll("body *")) {
     const cs = getComputedStyle(e), r = e.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || cs.visibility === "hidden" || cs.opacity === "0") continue;
-    if ((r.right > W + 1 || r.left < -1) && cs.position !== "absolute") { let q = e, clip = false; while ((q = q.parentElement) && q !== document.body) if (getComputedStyle(q).overflowX !== "visible") { clip = true; break; } if (!clip) off.push(say(e)); }
+    if ((r.right > W + 1 || r.left < -1) && cs.position !== "absolute") { let q = e, clip = false; while ((q = q.parentElement) && q !== document.body) if (/auto|scroll/.test(getComputedStyle(q).overflowX)) { clip = true; break; } if (!clip) off.push(say(e)); }
     for (const k of ["color", "backgroundColor", "borderTopColor", "backgroundImage", "fill", "stroke"]) if (/201, 168, 76|184, 150, 46/.test(cs[k])) gold.push(say(e));
     if ([...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest(":disabled")) {
       used.add(cs.fontFamily.split(",")[0].replace(/["']/g, "").trim());
