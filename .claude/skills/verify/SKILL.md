@@ -19,8 +19,8 @@ It runs the build command from `netlify.toml`, prints one line per check and exi
 ## 2. What it covers
 
 - **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, buttons and fields at least 44 px tall, the font each text and field uses and all pictures load, no old gold, no page errors, no leftover price token. Every page in the repo is in the build.
-- **Links inside the site**, including `#sections`, and where `_redirects` sends people. Addresses on other sites must be on the list in `check.mjs` (`AWAY`), in `_redirects` and `netlify.toml` alike. They are compared, not visited.
-- **Prices a visitor can see,** the amount and how often, match `prices.json`: the four paid lanes on the home page, SYSTEM on `/system/`, and all four on `/policies/`.
+- **Links inside the site**, including `#sections`, and where `_redirects` sends people. Addresses on other sites must be on the list in `check.mjs` (`AWAY`), in `_redirects` and `netlify.toml` alike. They are compared, not visited. The first rule that fits each listed address must be the listed one.
+- **Prices a visitor can see,** the amount and how often, match `prices.json`: the four paid lanes on the home page, SYSTEM on `/system/` (where no words may say it is charged again), and all four on `/policies/`.
 - **The peptide calculator** gives the right numbers, and none when there is no water. **Questions** open.
 
 ## 3. Then try to break what you changed

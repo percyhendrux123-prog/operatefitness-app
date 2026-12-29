@@ -25,10 +25,13 @@ async function flow(name, url, run) { if (!name.includes(only)) return; console.
 if ("server".includes(only)) { console.log("# server"); const wrong = await leaks(); ok("the test server gives nothing from outside the build", !wrong.length, wrong); }
 
 // Where this site may send people away to. Netlify reads both files, so both are held to the list.
+// It uses the first rule that fits an address, so in each file that has to be the listed one.
 const AWAY = ["/system/start https://console.operatefitness.app/system/start 301", "/system/welcome https://console.operatefitness.app/system/welcome 301"];
 if ("redirects".includes(only)) { console.log("# redirects"); const read = (f) => fs.readFileSync(path.join(root, f), "utf8"), leaves = (to) => !/^\/(?!\/)/.test(to);
+  const fits = (from, at) => new RegExp(`^${from.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "").split("/").map((s) => s === "*" ? ".*" : s[0] === ":" ? "[^/]+" : s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("/")}/?$`, "i").test(at);
   const rules = { "_redirects": read("_redirects").split("\n").map((l) => l.trim()).filter((l) => l && l[0] !== "#").map((l) => l.split(/\s+/)), "netlify.toml": read("netlify.toml").split("[[redirects]]").slice(1).map((b) => ["from", "to", "status"].map((k) => b.match(new RegExp(`^\\s*${k}\\s*=\\s*["']?([^"'\\s]+)`, "m"))?.[1] ?? "")) };
-  for (const [f, list] of Object.entries(rules)) { const away = list.filter((r) => r.slice(1).some((x, i) => i === 0 ? leaves(x) : /^https?:|^\/\//.test(x))).map((r) => r.join(" ").replace(/!$/, "")).sort(); ok(`${f} sends people away only to the listed addresses`, away.join() === AWAY.join(), away); } }
+  for (const [f, list] of Object.entries(rules)) { const away = list.filter((r) => r.slice(1).some((x, i) => i === 0 ? leaves(x) : /^https?:|^\/\//.test(x))).map((r) => r.join(" ").replace(/!$/, "")).sort(); ok(`${f} sends people away only to the listed addresses`, away.join() === AWAY.join(), away);
+    for (const want of AWAY) { const at = want.split(" ")[0], first = list.find((r) => fits(r[0], at))?.join(" ").replace(/!$/, ""); ok(`${f}: the first rule that fits ${at} is the listed one`, first === want, first); } } }
 
 const pages = fs.globSync("**/*.html", { cwd: dist }).map((f) => "/" + f.replace(/index\.html$/, "")).sort();
 if ("pages".includes(only)) { console.log("# pages"); const links = new Map();
@@ -47,8 +50,9 @@ const shown = (p, css) => p.locator(css).evaluateAll((a) => a.filter((e) => e.ch
 await flow("prices come from one place", "/", async ({ p }) => {
   for (const [id, k] of [["agentic-athletics", "combo"], ["axiom-agent", "agent"], ["pkfit-coaching", "coaching"], ["pkfit-system", "system"]]) { const x = await shown(p, `#${id} .offer-price`); ok(`${id} is $${c[k]} ${often[k]}`, x.join("|") === `$${c[k]} ${often[k]}`, x); } });
 await flow("prices on /system/", "/system/", async ({ p }) => {
-  const big = await shown(p, ".sys-price"), x = (await shown(p, "body")).join(), all = x.match(/\$\s*\d[\d,.]*/g) ?? [], right = x.match(new RegExp(`\\$${c.system}(?: ·)? (?:one time|once)\\b(?! (?:a|per|every)\\b)`, "g")) ?? [];
-  ok(`the main price is $${c.system} one time`, big.length === 1 && big[0].startsWith(`$${c.system} one time `), big); ok("every other price there says the same", all.length > 1 && all.length === right.length, { all, right }); });
+  const big = await shown(p, ".sys-price"), x = (await shown(p, "body")).join(), all = x.match(/\$\s*\d[\d,.]*/g) ?? [], right = x.match(new RegExp(`\\$${c.system}(?: ·)? (?:one time|once)\\b(?! (?:(?:a|per|every|each)\\b|(?:bi-?)?(?:dai|week|month|quarter|year|annual)))`, "g")) ?? [];
+  ok(`the main price is $${c.system} one time`, big.length === 1 && big[0].startsWith(`$${c.system} one time `), big); ok("every other price there says the same", all.length > 1 && all.length === right.length, { all, right });
+  const again = x.match(/.{0,30}(?:(?<!\bno )(?:month|annual|yearly)|(?:per |\/ ?)(?:mo|wk|week|yr|year)\b).{0,20}/g) ?? []; ok("nothing on the page says it is charged again", !again.length, again); });
 await flow("prices on /policies/", "/policies/", async ({ p }) => {
   const heads = await shown(p, "#offers h3"), offers = (await shown(p, "#offers")).join(), apart = (await shown(p, "#coachapp")).join().match(/personal coaching[^.$]*\$\S+/g) ?? [];
   for (const [name, k] of [["PKFIT SYSTEM", "system"], ["PKFIT Coaching", "coaching"], ["Axiom Agent", "agent"], ["Deploy Axiom | Agentic Athletics", "combo"]]) ok(`${name} is $${c[k]} ${often[k]}`, heads.filter((h) => h.startsWith(name.toLowerCase() + ":")).join("|") === `${name}: $${c[k]} ${often[k]}`.toLowerCase(), heads);
