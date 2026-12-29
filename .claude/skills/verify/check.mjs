@@ -33,7 +33,8 @@ if ("pages".includes(only)) { console.log("# pages"); const links = new Map();
   const dead = [...links].filter(([h]) => { const [where, id] = h.split("#"); if (moved.some((m) => m[0] === where.replace(/(.)\/$/, "$1"))) return false; const f = file(where); return !f || (id && !new RegExp(`id="${id}"`).test(fs.readFileSync(f, "utf8"))); });
   ok(`${links.size} links inside the site lead somewhere`, links.size > 5 && !dead.length, dead); }
 
-await flow("prices come from one place", "/", async ({ p }) => { const c = JSON.parse(fs.readFileSync(path.join(root, "prices.json"), "utf8")), x = await p.locator("body").innerText(); for (const k of ["combo", "agent", "coaching", "system"]) ok(`${k} is $${c[k]}`, x.includes(`$${c[k]}`)); });
+await flow("prices come from one place", "/", async ({ p }) => { const c = JSON.parse(fs.readFileSync(path.join(root, "prices.json"), "utf8"));
+  for (const [id, k] of [["agentic-athletics", "combo"], ["axiom-agent", "agent"], ["pkfit-coaching", "coaching"], ["pkfit-system", "system"]]) { const x = await p.locator(`#${id} .offer-price`).innerText(); ok(`${id} is $${c[k]}`, x.split("\n")[0].trim() === `$${c[k]}`, x); } });
 await flow("the peptide calculator", "/peptides/", async ({ p }) => {
   const set = async (id, v) => { await p.locator(id).fill(String(v)); await p.waitForTimeout(60); }, get = (id) => p.locator(id).innerText(); await set("#peptide", 10); await set("#bac", 2); await set("#dose", 500);
   ok("10 mg in 2 mL, 500 mcg: 5000 mcg/mL, 10 units, 0.1 mL", (await get("#out-conc")) === "5000 mcg/mL" && (await get("#out-units")) === "10 u" && (await get("#out-ml")) === "0.1 mL", [await get("#out-conc"), await get("#out-units"), await get("#out-ml")]);

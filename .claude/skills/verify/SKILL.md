@@ -20,7 +20,7 @@ It runs the build command from `netlify.toml`, prints one line per check and exi
 
 - **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, 44 px taps, fonts and pictures load, no old gold, no page errors, no leftover price token.
 - **Links inside the site**, including `#sections` and `_redirects`.
-- **Prices** on the home page match `prices.json`.
+- **Prices** on the four paid lanes of the home page match `prices.json`. Other pages type theirs in: read those yourself.
 - **The peptide calculator** gives the right numbers, and none when there is no water. **Questions** open.
 
 ## 3. Then try to break what you changed
