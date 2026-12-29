@@ -18,15 +18,15 @@ It runs the build command from `netlify.toml`, prints one line per check and exi
 
 ## 2. What it covers
 
-- **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, buttons and fields at least 44 px tall, our own fonts and all pictures load, no old gold, no page errors, no leftover price token. Every page in the repo is in the build.
-- **Links inside the site**, including `#sections`, and where `_redirects` sends people.
-- **Prices** on the four paid lanes of the home page match `prices.json`, and SYSTEM's price on `/system/` and `/policies/`.
+- **Every page** at 360, 390 and 1280 px: no sideways scroll, readable contrast, buttons and fields at least 44 px tall, the font each text and field uses and all pictures load, no old gold, no page errors, no leftover price token. Every page in the repo is in the build.
+- **Links inside the site**, including `#sections`, and where `_redirects` sends people. Addresses on other sites must be on the list in `check.mjs` (`AWAY`), in `_redirects` and `netlify.toml` alike. They are compared, not visited.
+- **Prices a visitor can see,** the amount and how often, match `prices.json`: the four paid lanes on the home page, SYSTEM on `/system/`, and all four on `/policies/`.
 - **The peptide calculator** gives the right numbers, and none when there is no water. **Questions** open.
 
 ## 3. Then try to break what you changed
 
 - a new page: is it in `sitemap.xml` as well as the `netlify.toml` build command?
-- a price: change `prices.json` for the home page, then the ones typed into `/system/`, `/policies/` and `/coachapp/`. Only SYSTEM's is checked there; read the rest yourself
+- a price: change `prices.json` for the home page, then the ones typed into `/system/`, `/policies/` and `/coachapp/`. The Coachapp's own prices are not checked; read those yourself
 - the calculator: empty, zero, negative and huge numbers
 - the page with pictures blocked, and by keyboard only
 - `/muscles/` is built elsewhere (see `README.md`); play a lift and turn the body by hand
